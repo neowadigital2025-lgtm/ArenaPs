@@ -10,11 +10,11 @@ class RoleMiddleware
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        // Cek apakah user sudah login & apakah rolenya sesuai dengan yang diizinkan
-        if (!$request->user() || !in_array($request->user()->role, $roles)) {
+        if (!$request->user() || !in_array($request->user()->role, $roles, true)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Akses ditolak. Anda tidak memiliki izin untuk mengakses halaman ini.'
+                'message' => 'Akses ditolak. Anda tidak memiliki izin untuk mengakses halaman ini.',
+                'errors' => [],
             ], 403);
         }
 

@@ -25,4 +25,9 @@ class DetailPesanan extends Model
     {
         return $this->belongsTo(ProdukTambahan::class, 'produk_id');
     }
+
+    public function produkTambahan()
+    {
+        return $this->belongsTo(ProdukTambahan::class, 'produk_id');
+    }
 }

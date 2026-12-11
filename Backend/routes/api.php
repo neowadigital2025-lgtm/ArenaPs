@@ -1,7 +1,7 @@
 <?php
-
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Admin\StafController;
 use App\Http\Controllers\Admin\RuanganController;
 use App\Http\Controllers\Admin\JenisKonsolController;
@@ -14,6 +14,8 @@ use App\Http\Controllers\Staf\BillingController;
 // 1. PUBLIC ROUTES (Tanpa Token / Belum Login)
 // ==========================================
 // POST http://localhost:8000/api/login
+
+
 Route::post('/login', [AuthController::class, 'login']);
 
 
@@ -27,6 +29,7 @@ Route::middleware('auth:sanctum')->group(function () {
     
     // GET http://localhost:8000/api/me (Cek data user & role yang sedang login)
     Route::get('/me', [AuthController::class, 'me']);
+
 
     // --------------------------------------
     // A. HAK AKSES KHUSUS ADMIN (/api/admin/...)

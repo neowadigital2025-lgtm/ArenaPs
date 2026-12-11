@@ -37,4 +37,11 @@ class UnitKonsol extends Model
     {
         return $this->hasMany(TransaksiSewa::class, 'unit_konsol_id');
     }
+
+    public function transaksiAktif()
+    {
+        return $this->hasOne(TransaksiSewa::class, 'unit_konsol_id')
+            ->whereNull('waktu_selesai')
+            ->latestOfMany();
+    }
 }

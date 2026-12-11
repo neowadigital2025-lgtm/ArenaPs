@@ -16,5 +16,21 @@
         A.Authentikasi 
         B.Authorization
         C.Membuat Booking console
-        D.
+        D.Pembayaran
+        E.
+3. Halaman:
+    Admin =
+        - Dashboard = card,chart,riwayat rental,
+        - Unit & Ruangan = kelola unit dan ruangan
+        - Manajemen Staf = kelola staf,riwayat aktif staf,
+        - Produk & Stok = kelola produk & staf,
+        - Laporan Keuangan = pendapatan per bulan 
+        - Profil =
+    Staf =
+        - Arena Control = operasional mengatur arena konsol
+        - Pesan Bilik = Buat Pesanan Rental Ps
+        - Riwayat Transaksi = melihat transaksi 
+        - 
+
+
 

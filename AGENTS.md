@@ -3,6 +3,8 @@
 Dokumen ini adalah kontrak teknis dan batasan operasional wajib bagi setiap AI coding agent atau asisten pengembangan yang bekerja pada repositori **ArenaPs**. AI **WAJIB** mematuhi seluruh aturan di bawah ini secara harfiah sebelum membaca, menulis, mengubah, atau menghapus kode.
 
 ---
+- **Git Branch:** Bekerjalah HANYA pada branch `ai-dev`. DILARANG KERAS melakukan `git checkout main`, `git merge`, atau `git push` ke branch `main`.
+
 
 ## 0. ATURAN EMAS & PERINGATAN KERAS (STRICT GUARDRAILS)
 

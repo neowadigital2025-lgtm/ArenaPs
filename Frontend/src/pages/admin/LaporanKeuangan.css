@@ -1,0 +1,745 @@
+.laporan-keuangan-page {
+    display: grid;
+    gap: 20px;
+    color: #0a1628;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.laporan-keuangan-page__header,
+.laporan-keuangan-page__panel-heading,
+.laporan-keuangan-page__header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.laporan-keuangan-page__header h1 {
+    margin: 0;
+    color: #0a1628;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.laporan-keuangan-page__header > div:first-child > p:last-child {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.laporan-keuangan-page__eyebrow {
+    margin: 0 0 6px;
+    color: #0070d1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.laporan-keuangan-page__primary-button,
+.laporan-keuangan-page__secondary-button {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.laporan-keuangan-page__primary-button {
+    color: #fff;
+    background: #0070d1;
+}
+
+.laporan-keuangan-page__primary-button:hover:not(:disabled) {
+    background: #005bb5;
+}
+
+.laporan-keuangan-page__secondary-button {
+    border-color: #dbe3ec;
+    color: #334155;
+    background: #fff;
+}
+
+.laporan-keuangan-page__secondary-button:hover:not(:disabled) {
+    border-color: #0070d1;
+    color: #0070d1;
+}
+
+.laporan-keuangan-page__primary-button:disabled,
+.laporan-keuangan-page__secondary-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.laporan-keuangan-page__filter {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #d5e0eb;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.laporan-keuangan-page__filter label {
+    display: grid;
+    min-width: 175px;
+    gap: 6px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.laporan-keuangan-page__filter input {
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid #dbe3ec;
+    border-radius: 8px;
+    outline: none;
+    color: #0a1628;
+    background: #fff;
+    font: inherit;
+    font-size: 13px;
+}
+
+.laporan-keuangan-page__filter input:focus {
+    border-color: #0070d1;
+    box-shadow: 0 0 0 3px rgba(0, 112, 209, 0.1);
+}
+
+.laporan-keuangan-page__date-separator {
+    padding-bottom: 12px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.laporan-keuangan-page__filter-error {
+    margin: -12px 0 0;
+    color: #c62828;
+    font-size: 12px;
+}
+
+.laporan-keuangan-page__error,
+.laporan-keuangan-page__notice {
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.laporan-keuangan-page__error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-color: rgba(229, 57, 53, 0.2);
+    color: #c62828;
+    background: rgba(229, 57, 53, 0.07);
+}
+
+.laporan-keuangan-page__error button {
+    flex-shrink: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+}
+
+.laporan-keuangan-page__notice {
+    border-color: rgba(183, 121, 31, 0.2);
+    color: #8a5a13;
+    background: rgba(183, 121, 31, 0.08);
+    line-height: 1.5;
+}
+
+.laporan-keuangan-page__summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.laporan-keuangan-page__metric {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 18px;
+    border: 1px solid #d5e0eb;
+    border-left: 4px solid transparent;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(10, 22, 40, 0.04);
+}
+
+.laporan-keuangan-page__metric.is-blue {
+    border-left-color: #0070d1;
+}
+
+.laporan-keuangan-page__metric.is-green {
+    border-left-color: #00a86b;
+}
+
+.laporan-keuangan-page__metric.is-purple {
+    border-left-color: #7256c9;
+}
+
+.laporan-keuangan-page__metric-icon {
+    display: inline-flex;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+}
+
+.laporan-keuangan-page__metric.is-blue .laporan-keuangan-page__metric-icon {
+    color: #0070d1;
+    background: rgba(0, 112, 209, 0.1);
+}
+
+.laporan-keuangan-page__metric.is-green .laporan-keuangan-page__metric-icon {
+    color: #008554;
+    background: rgba(0, 168, 107, 0.1);
+}
+
+.laporan-keuangan-page__metric.is-purple .laporan-keuangan-page__metric-icon {
+    color: #6045b5;
+    background: rgba(114, 86, 201, 0.1);
+}
+
+.laporan-keuangan-page__metric > div {
+    display: grid;
+    min-width: 0;
+    gap: 6px;
+}
+
+.laporan-keuangan-page__metric p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.laporan-keuangan-page__metric strong {
+    color: #0a1628;
+    font-size: 22px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.laporan-keuangan-page__metric > div > span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.laporan-keuangan-page__sources {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.laporan-keuangan-page__sources article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 18px;
+    border: 1px solid #d5e0eb;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.laporan-keuangan-page__sources article span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.laporan-keuangan-page__sources article strong {
+    color: #0a1628;
+    font-size: 15px;
+    text-align: right;
+}
+
+.laporan-keuangan-page__panel {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid #b8c8d8;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow:
+        0 4px 20px rgba(10, 22, 40, 0.06),
+        0 1px 4px rgba(10, 22, 40, 0.04);
+}
+
+.laporan-keuangan-page__panel-heading {
+    margin-bottom: 16px;
+}
+
+.laporan-keuangan-page__panel-heading h2 {
+    margin: 0;
+    color: #0a1628;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.laporan-keuangan-page__panel-heading p {
+    margin: 5px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.laporan-keuangan-page__panel-icon {
+    color: #0070d1;
+}
+
+.laporan-keuangan-page__chart {
+    display: flex;
+    min-height: 245px;
+    align-items: stretch;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 4px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.laporan-keuangan-page__chart-column {
+    display: grid;
+    min-width: 38px;
+    flex: 1 0 38px;
+    grid-template-rows: 28px minmax(130px, 1fr) 25px;
+    text-align: center;
+}
+
+.laporan-keuangan-page__chart-value {
+    overflow: hidden;
+    color: #64748b;
+    font-size: 9px;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.laporan-keuangan-page__bar-track {
+    display: flex;
+    height: 100%;
+    align-items: flex-end;
+    justify-content: center;
+    border-bottom: 1px solid #e2e8f0;
+    background-image: linear-gradient(to bottom, #f8fafc 1px, transparent 1px);
+    background-size: 100% 25%;
+}
+
+.laporan-keuangan-page__bar-track span {
+    width: min(66%, 24px);
+    min-height: 0;
+    border-radius: 5px 5px 0 0;
+    background: #0070d1;
+    transition: height 200ms ease;
+}
+
+.laporan-keuangan-page__chart-label {
+    padding-top: 6px;
+    color: #64748b;
+    font-size: 10px;
+}
+
+.laporan-keuangan-page__empty {
+    display: flex;
+    min-height: 190px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #94a3b8;
+    font-size: 13px;
+    text-align: center;
+}
+
+.laporan-keuangan-page__empty > svg {
+    color: #0070d1;
+}
+
+.laporan-keuangan-page__empty strong {
+    color: #334155;
+}
+
+.laporan-keuangan-page__table-wrap {
+    overflow-x: auto;
+}
+
+.laporan-keuangan-page table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+}
+
+.laporan-keuangan-page th {
+    padding: 11px 12px;
+    color: #64748b;
+    background: #f1f5f9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.laporan-keuangan-page th:first-child {
+    border-top-left-radius: 8px;
+}
+
+.laporan-keuangan-page th:last-child {
+    border-top-right-radius: 8px;
+}
+
+.laporan-keuangan-page td {
+    padding: 12px;
+    border-bottom: 1px solid #eef2f6;
+    color: #475569;
+    vertical-align: middle;
+}
+
+.laporan-keuangan-page tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.laporan-keuangan-page__transaction-row {
+    cursor: pointer;
+    outline: none;
+}
+
+.laporan-keuangan-page__transaction-row:hover td,
+.laporan-keuangan-page__transaction-row:focus-visible td {
+    background: #f8fbff;
+}
+
+.laporan-keuangan-page__code {
+    color: #0070d1 !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.laporan-keuangan-page td > strong {
+    display: block;
+    color: #0a1628;
+    font-weight: 600;
+}
+
+.laporan-keuangan-page__row-subtext {
+    display: block;
+    max-width: 210px;
+    overflow: hidden;
+    margin-top: 4px;
+    color: #94a3b8;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.laporan-keuangan-page__payment-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.laporan-keuangan-page__payment-badge.is-cash {
+    color: #008554;
+    background: rgba(0, 168, 107, 0.1);
+}
+
+.laporan-keuangan-page__payment-badge.is-qris {
+    color: #0070d1;
+    background: rgba(0, 112, 209, 0.1);
+}
+
+.laporan-keuangan-page__payment-badge.is-unknown {
+    color: #8a5a13;
+    background: rgba(183, 121, 31, 0.12);
+}
+
+.laporan-keuangan-page__total {
+    color: #0a1628 !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.laporan-keuangan-page__modal-backdrop {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    display: grid;
+    overflow-y: auto;
+    place-items: center;
+    padding: 20px;
+    background: rgba(10, 22, 40, 0.46);
+}
+
+.laporan-keuangan-page__modal {
+    width: min(100%, 560px);
+    padding: 22px;
+    border: 1px solid #d5e0eb;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 16px 45px rgba(10, 22, 40, 0.2);
+}
+
+.laporan-keuangan-page__modal > header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.laporan-keuangan-page__modal h2 {
+    margin: 0;
+    color: #0a1628;
+    font-size: 18px;
+}
+
+.laporan-keuangan-page__modal > header button {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dbe3ec;
+    border-radius: 9px;
+    color: #475569;
+    background: #fff;
+    cursor: pointer;
+}
+
+.laporan-keuangan-page__detail-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.laporan-keuangan-page__detail-meta > div {
+    display: grid;
+    gap: 4px;
+}
+
+.laporan-keuangan-page__detail-meta span,
+.laporan-keuangan-page__detail-items span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.laporan-keuangan-page__detail-meta strong {
+    color: #334155;
+    font-size: 12px;
+}
+
+.laporan-keuangan-page__detail-items {
+    margin-top: 18px;
+}
+
+.laporan-keuangan-page__detail-items h3 {
+    margin: 0 0 9px;
+    color: #0a1628;
+    font-size: 13px;
+}
+
+.laporan-keuangan-page__detail-items ul {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.laporan-keuangan-page__detail-items li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef2f6;
+    font-size: 12px;
+}
+
+.laporan-keuangan-page__detail-items li > div {
+    display: grid;
+    gap: 4px;
+}
+
+.laporan-keuangan-page__detail-items li strong {
+    color: #334155;
+}
+
+.laporan-keuangan-page__detail-empty {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.laporan-keuangan-page__modal footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 17px;
+    padding-top: 14px;
+    border-top: 1px solid #dbe3ec;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.laporan-keuangan-page__modal footer strong {
+    color: #0070d1;
+    font-size: 17px;
+}
+
+@media (max-width: 900px) {
+    .laporan-keuangan-page__summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .laporan-keuangan-page__metric:first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .laporan-keuangan-page {
+        gap: 15px;
+    }
+
+    .laporan-keuangan-page__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .laporan-keuangan-page__header h1 {
+        font-size: 24px;
+    }
+
+    .laporan-keuangan-page__header-actions {
+        width: 100%;
+    }
+
+    .laporan-keuangan-page__header-actions button {
+        flex: 1;
+    }
+
+    .laporan-keuangan-page__filter {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .laporan-keuangan-page__filter label {
+        min-width: 0;
+    }
+
+    .laporan-keuangan-page__date-separator {
+        display: none;
+    }
+
+    .laporan-keuangan-page__summary,
+    .laporan-keuangan-page__sources {
+        grid-template-columns: 1fr;
+    }
+
+    .laporan-keuangan-page__metric:first-child {
+        grid-column: auto;
+    }
+
+    .laporan-keuangan-page__panel {
+        padding: 15px;
+    }
+
+    .laporan-keuangan-page__chart {
+        min-height: 210px;
+    }
+
+    .laporan-keuangan-page__detail-meta {
+        grid-template-columns: 1fr;
+    }
+
+    .laporan-keuangan-page__modal-backdrop {
+        padding: 10px;
+    }
+
+    .laporan-keuangan-page__modal {
+        padding: 17px;
+    }
+}
+
+@media print {
+    #admin-sidebar,
+    .min-h-screen > div > header {
+        display: none !important;
+    }
+
+    .min-h-screen {
+        display: block !important;
+        min-height: 0 !important;
+        background: #fff !important;
+    }
+
+    .min-h-screen > div {
+        width: 100% !important;
+    }
+
+    main {
+        min-height: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    .laporan-keuangan-page {
+        gap: 12px;
+        color: #000;
+    }
+
+    .laporan-keuangan-page__header-actions,
+    .laporan-keuangan-page__filter,
+    .laporan-keuangan-page__modal-backdrop {
+        display: none !important;
+    }
+
+    .laporan-keuangan-page__panel,
+    .laporan-keuangan-page__metric,
+    .laporan-keuangan-page__sources article {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .laporan-keuangan-page__table-wrap {
+        overflow: visible;
+    }
+
+    .laporan-keuangan-page table {
+        min-width: 0;
+        font-size: 9px;
+    }
+
+    .laporan-keuangan-page th,
+    .laporan-keuangan-page td {
+        padding: 6px;
+    }
+}

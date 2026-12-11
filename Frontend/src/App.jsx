@@ -1,39 +1,82 @@
-import { useState } from 'react';
-import api from './api/axios';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import AdminLayout from './components/layout/AdminLayout';
+import AdminDashboard from './pages/admin/Dashboard';
+import LaporanKeuangan from './pages/admin/LaporanKeuangan';
+import ManajemenStaf from './pages/admin/ManajemenStaf';
+import ProdukStok from './pages/admin/ProdukStok';
+import UnitRuangan from './pages/admin/UnitRuangan';
+import Login from './pages/auth/Login';
+import StafLayout from './components/layout/StafLayout';
+import ArenaControl from './pages/staf/ArenaControl';
+import PesanBilik from './pages/staf/PesanBilik';
+
+// Proteksi rute: redirect ke /login jika belum login
+const PrivateRoute = ({ children, allowedRole }) => {
+    const { user, isLoading, authError } = useAuth();
+
+    if (isLoading) return <p role="status">Memeriksa sesi...</p>;
+    if (authError) return <p role="alert">{authError}</p>;
+    if (!user) return <Navigate to="/login" replace />;
+
+    if (user.role !== allowedRole) {
+        const destination = user.role === 'admin'
+            ? '/admin/dashboard'
+            : user.role === 'staf'
+                ? '/staf/arena-control'
+                : '/login';
+
+        return <Navigate to={destination} replace />;
+    }
+
+    return children;
+};
 
 export default function App() {
-  const [hasil, setHasil] = useState('Belum dites');
+    return (
+        <AuthProvider>
+            <BrowserRouter>
+                <Routes>
+                    {/* Public */}
+                    <Route path="/login" element={<Login />} />
 
-  const tesKoneksi = async () => {
-    try {
-      setHasil('Sedang menghubungi Laravel...');
-      // Ganti '/user' atau '/login' dengan salah satu route GET/POST yang ada di api.php kamu
-      const response = await api.get('/test'); 
-      setHasil('BERHASIL! Respon Laravel: ' + JSON.stringify(response.data));
-    } catch (error) {
-      if (error.response) {
-        // Jika muncul error 401/404/405, artinya KONEKSI SUDAH TEMBUS ke Laravel!
-        setHasil(`TEMBUS KE LARAVEL! (Status ${error.response.status}): ` + JSON.stringify(error.response.data));
-      } else {
-        // Jika Network Error, biasanya Laravel belum jalan atau terblokir CORS
-        setHasil('GAGAL KONEK (Cek php artisan serve atau CORS): ' + error.message);
-      }
-    }
-  };
+                    <Route
+                        element={(
+                            <PrivateRoute allowedRole="admin">
+                                <AdminLayout />
+                            </PrivateRoute>
+                        )}
+                        path="/admin"
+                    >
+                        <Route element={<Navigate replace to="/admin/dashboard" />} index />
+                        <Route element={<AdminDashboard />} path="dashboard" />
+                        <Route element={<UnitRuangan />} path="unit-ruangan" />
+                        <Route element={<ProdukStok />} path="produk-stok" />
+                        <Route element={<ManajemenStaf />} path="manajemen-staf" />
+                        <Route element={<LaporanKeuangan />} path="laporan" />
+                        <Route element={<Navigate replace to="/admin/dashboard" />} path="*" />
+                    </Route>
 
-  return (
-    <div style={{ padding: '40px', fontFamily: 'sans-serif' }}>
-      <h2>Tes Koneksi React ke Laravel</h2>
-      <button 
-        onClick={tesKoneksi}
-        style={{ padding: '10px 20px', fontSize: '16px', cursor: 'pointer' }}
-      >
-        Klik untuk Tes API
-      </button>
-      
-      <pre style={{ marginTop: '20px', background: '#f4f4f4', padding: '15px' }}>
-        {hasil}
-      </pre>
-    </div>
-  );
+                    {/* Protected — Staf */}
+                    <Route
+                        element={(
+                            <PrivateRoute allowedRole="staf">
+                                <StafLayout />
+                            </PrivateRoute>
+                        )}
+                        path="/staf"
+                    >
+                        <Route element={<Navigate replace to="/staf/arena-control" />} index />
+                        <Route element={<ArenaControl />} path="arena-control" />
+                        <Route element={<PesanBilik />} path="pesan-bilik" />
+                        <Route element={<Navigate replace to="/staf/arena-control" />} path="*" />
+                    </Route>
+
+                    {/* Redirect root */}
+                    <Route path="/" element={<Navigate to="/login" replace />} />
+                    <Route path="*" element={<Navigate to="/login" replace />} />
+                </Routes>
+            </BrowserRouter>
+        </AuthProvider>
+    );
 }
